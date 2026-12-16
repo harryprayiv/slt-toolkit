@@ -148,21 +148,21 @@
         {
           # Everything. Large, because of FreeCAD and KiCad.
           default = pkgs.mkShell {
-            name = "espresso";
+            name = "console";
             packages = firmwareTools ++ serviceTools ++ uiTools ++ specTools ++ designTools;
             CARGO_BUILD_TARGET = firmwareTarget;
           };
 
           # Code only, for machines that do not need the CAD tools.
           code = pkgs.mkShell {
-            name = "espresso-code";
+            name = "console-code";
             packages = firmwareTools ++ serviceTools ++ uiTools ++ specTools;
             CARGO_BUILD_TARGET = firmwareTarget;
           };
 
           # CAD and PCB only.
           design = pkgs.mkShell {
-            name = "espresso-design";
+            name = "console-design";
             packages = designTools;
           };
         });
@@ -188,7 +188,7 @@
             };
 
           # The packages unpacked side by side, one folder each.
-          dependencies = pkgs.runCommand "espresso-sim-dependencies" { } (
+          dependencies = pkgs.runCommand "console-sim-dependencies" { } (
             ''
               mkdir -p $out
             ''
@@ -300,7 +300,7 @@
 
       templates.default = {
         path = ./.;
-        description = "Open espresso machine project skeleton";
+        description = "project skeleton";
       };
     };
 }
